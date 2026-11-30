@@ -146,8 +146,8 @@ stateDiagram-v2
 ### Software
 
 - [MicroPython firmware for Arduino Nano ESP32 – version x.y](https://micropython.org/download/)
-- [Arduino Lab for MicroPython](https://labs.arduino.cc/en/labs/micropython) *(or Arduino IDE x.y if you used C++)*
 - [Arduino MicroPython Installer](https://labs.arduino.cc/en/labs/micropython-installer) (to flash the firmware)
+- [Visual Studio Code](https://code.visualstudio.com/) with the [MicroPython for Arduino](https://github.com/ost-micropython-extension/micropython-for-arduino) extension (to upload code and install libraries)
 
 ### Libraries
 
@@ -223,15 +223,14 @@ stateDiagram-v2
      Put each one's code in its own folder (src/controller/, src/receiver/),
      write the upload steps per board, and say how to find/set MAC addresses. -->
 
-1. Flash MicroPython onto the board using the **Arduino MicroPython Installer**.
-2. Install the libraries, e.g. with `mpremote`:
-   ```bash
-   mpremote mip install github:arduino/arduino-modulino-mpy
-   ```
-3. Open **Arduino Lab for MicroPython**, connect to the board.
-4. Copy everything from [`src/`](src/) (including the `lib/` folder) to the board.
-5. *(Optional)* Copy `src/secrets_example.py` to `secrets.py` and enter your WiFi credentials.
+1. Flash MicroPython onto the board using the **Arduino MicroPython Installer** ([install guide](https://docs.arduino.cc/micropython/first-steps/install-guide/)).
+2. Open this repository in **VS Code** and connect the board via USB.
+3. Install the libraries in the extension's **Manage Libraries** view: search the Arduino package index (e.g. `modulino`), or install from GitHub by URL (e.g. `github:arduino/arduino-modulino-mpy`).
+4. Upload everything from [`src/`](src/) (including the `lib/` folder) to the board using the extension's **Board File System** view.
+5. *(Optional)* Copy `src/secrets_example.py` to `secrets.py`, enter your WiFi credentials and upload it too.
 6. Reset the board – `main.py` runs automatically.
+
+> 💡 While developing, use **Mount Folder** to make `src/` available on the board without uploading, and **Run current file** to test a script.
 
 ### 5. Companion Software (optional)
 
